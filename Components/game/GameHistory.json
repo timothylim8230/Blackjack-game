@@ -1,0 +1,112 @@
+{
+  "name": "GameHistory",
+  "type": "object",
+  "properties": {
+    "player_hand": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "suit": {
+            "type": "string",
+            "enum": [
+              "hearts",
+              "diamonds",
+              "clubs",
+              "spades"
+            ]
+          },
+          "rank": {
+            "type": "string",
+            "enum": [
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10",
+              "J",
+              "Q",
+              "K",
+              "A"
+            ]
+          }
+        }
+      },
+      "description": "Cards in player's hand"
+    },
+    "dealer_hand": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "suit": {
+            "type": "string",
+            "enum": [
+              "hearts",
+              "diamonds",
+              "clubs",
+              "spades"
+            ]
+          },
+          "rank": {
+            "type": "string",
+            "enum": [
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10",
+              "J",
+              "Q",
+              "K",
+              "A"
+            ]
+          }
+        }
+      },
+      "description": "Cards in dealer's hand"
+    },
+    "player_total": {
+      "type": "number",
+      "description": "Final player hand total"
+    },
+    "dealer_total": {
+      "type": "number",
+      "description": "Final dealer hand total"
+    },
+    "bet_amount": {
+      "type": "number",
+      "description": "Amount bet on this hand"
+    },
+    "result": {
+      "type": "string",
+      "enum": [
+        "win",
+        "loss",
+        "push"
+      ],
+      "description": "Game outcome"
+    },
+    "chips_won": {
+      "type": "number",
+      "description": "Net chips won/lost (negative for losses)"
+    }
+  },
+  "required": [
+    "player_hand",
+    "dealer_hand",
+    "player_total",
+    "dealer_total",
+    "bet_amount",
+    "result",
+    "chips_won"
+  ]
+}

@@ -1,0 +1,86 @@
+import React from 'react';
+import { Button } from '@/components/ui/button';
+import { motion } from 'framer-motion';
+import { Hand, CircleStop, Play, RotateCcw } from 'lucide-react';
+
+export default function GameControls({ 
+  gameState, 
+  onHit, 
+  onStand, 
+  onDeal,
+  onNewGame,
+  disabled 
+}) {
+  if (gameState === 'betting') {
+    return (
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+      >
+        <Button
+          onClick={onDeal}
+          disabled={disabled}
+          className="bg-gradient-to-r from-green-600 to-emerald-700 hover:from-green-700 hover:to-emerald-800 
+            text-white px-8 py-6 text-lg font-semibold rounded-xl shadow-lg"
+          size="lg"
+        >
+          <Play className="w-5 h-5 mr-2" />
+          Deal Cards
+        </Button>
+      </motion.div>
+    );
+  }
+
+  if (gameState === 'player-turn') {
+    return (
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="flex gap-4"
+      >
+        <Button
+          onClick={onHit}
+          disabled={disabled}
+          className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 
+            text-white px-8 py-6 text-lg font-semibold rounded-xl shadow-lg"
+          size="lg"
+        >
+          <Hand className="w-5 h-5 mr-2" />
+          Hit
+        </Button>
+        <Button
+          onClick={onStand}
+          disabled={disabled}
+          className="bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 
+            text-white px-8 py-6 text-lg font-semibold rounded-xl shadow-lg"
+          size="lg"
+        >
+          <CircleStop className="w-5 h-5 mr-2" />
+          Stand
+        </Button>
+      </motion.div>
+    );
+  }
+
+  if (gameState === 'game-over') {
+    return (
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+      >
+        <Button
+          onClick={onNewGame}
+          disabled={disabled}
+          className="bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 
+            text-white px-8 py-6 text-lg font-semibold rounded-xl shadow-lg"
+          size="lg"
+        >
+          <RotateCcw className="w-5 h-5 mr-2" />
+          New Game
+        </Button>
+      </motion.div>
+    );
+  }
+
+  return null;
+}
